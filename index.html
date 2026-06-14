@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPK ARAS - Evaluasi Kenaikan Jabatan</title>
+  <!-- Google Fonts & Tailwind CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700;800;900&family=JetBrains+Mono:wght=400;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Excel & CSV Parsers CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-200 selection:bg-indigo-500/30 flex flex-col font-sans">
+
+  <!-- Header -->
+  <header class="bg-slate-900 border-b border-white/5 sticky top-0 z-50 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-6">
+        <div class="flex items-center gap-4">
+          <div class="p-3 bg-gradient-to-br from-indigo-600 to-indigo-700 rounded-2xl shadow-lg shadow-indigo-600/20">
+            <!-- Trending Up SVG -->
+            <svg class="text-white w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-2xl font-black text-white tracking-tighter">SPK ARAS</h1>
+            <p class="text-[10px] text-indigo-400 font-black uppercase tracking-[0.3em]">Decision Engine v2.5</p>
+          </div>
+        </div>
+
+        <!-- Stepper (Responsive Navigation) -->
+        <nav class="hidden lg:flex items-center gap-4">
+          <div id="stepper-container" class="flex items-center gap-4"></div>
+        </nav>
+
+        <div class="flex items-center gap-3 bg-white/5 px-5 py-2.5 rounded-2xl border border-white/10">
+          <!-- Users SVG -->
+          <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="text-[11px] font-black text-slate-300 tracking-tighter uppercase whitespace-nowrap">Satria • Irgi • Jagad</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Areas -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
+    
+    <!-- LANGKAH 1: Beranda -->
+    <section id="step-1" class="custom-transition space-y-12 max-w-4xl mx-auto text-center py-10">
+      <div class="space-y-6">
+        <h2 class="text-5xl md:text-7xl font-black text-white leading-none tracking-tight">
+          Evaluasi Kenaikan Jabatan <br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400">Metode ARAS</span>
+        </h2>
+        <p class="text-slate-400 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-medium">
+          Optimalkan penentuan promosi karyawan secara objektif menggunakan algoritma <strong>Additive Ratio Assessment</strong> yang membandingkan alternatif terhadap nilai optimal.
+        </p>
+      </div>
+
+      <div class="pt-6 flex justify-center">
+        <button onclick="changePage(2)" class="group relative px-12 py-6 bg-indigo-600 rounded-3xl font-black text-white text-xl hover:bg-indigo-505 transition-all shadow-2xl shadow-indigo-600/30 flex items-center gap-4 overflow-hidden cursor-pointer hover:bg-indigo-500 active:scale-95">
+          Mulai Aplikasi
+          <!-- Chevron Right SVG -->
+          <svg class="w-6 h-6 group-hover:translate-x-1.5 custom-transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="pt-10 flex flex-col items-center gap-4 border-t border-white/5 w-full max-w-xs mx-auto opacity-50">
+        <span class="text-[10px] font-black text-slate-600 uppercase tracking-[0.4em]">Development Team</span>
+        <div class="flex gap-4 text-xs font-bold text-slate-400">
+          <span>Satria</span>
+          <span>Irgi</span>
+          <span>Jagad</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 2: Upload Dataset Asli -->
+    <section id="step-2" class="custom-transition space-y-10 hidden">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <div class="space-y-3">
+          <h2 class="text-4xl font-black text-white tracking-tight">Upload Dataset Asli</h2>
+          <p class="text-slate-500 text-lg font-semibold">Unggah file CSV atau XLSX untuk mengubah dan menguji dengan data kustom.</p>
+        </div>
+        
+        <!-- Upload Zone -->
+        <div 
+          id="dropzone"
+          class="relative group flex-1 max-w-lg border-[3px] border-dashed border-white/10 hover:border-white/20 bg-slate-900/60 rounded-[2.5rem] p-6 transition-all duration-500 cursor-pointer"
+        >
+          <label class="flex items-center gap-6 cursor-pointer w-full">
+            <div class="w-16 h-16 bg-indigo-600 rounded-[1.5rem] flex items-center justify-center text-white shadow-xl shadow-indigo-600/25 group-hover:scale-110 custom-transition">
+              <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+            </div>
+            <div>
+              <span class="block text-lg font-black text-white tracking-tight">Pilih atau Seret File</span>
+              <span class="block text-xs text-slate-500 font-black uppercase tracking-widest mt-1">Dukung CSV, XLSX, XLS</span>
+            </div>
+            <input type="file" id="file-input" class="hidden" accept=".csv, .xlsx, .xls" />
+          </label>
+        </div>
+      </div>
+
+      <!-- File Table Card wrapper -->
+      <div class="overflow-hidden rounded-[2.5rem] border border-white/5 bg-slate-900/40 shadow-inner min-h-[400px] flex flex-col">
+        <div class="overflow-x-auto flex-1">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 border-b border-white/10">
+                <th class="p-5 text-[11px] font-black text-indigo-400 uppercase tracking-[0.2em] pl-10">Nama Karyawan</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">PerfScore</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">Test Score</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">Special Proj</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">Absences</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">Engagement</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center pr-10">Satisfaction</th>
+              </tr>
+            </thead>
+            <tbody id="step-2-tbody">
+              <!-- Dynamically rendered rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Navigation buttons -->
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t border-white/5">
+        <button onclick="resetToDefaultData()" class="flex items-center gap-3 px-6 py-4 rounded-2xl font-black text-xs uppercase tracking-widest text-indigo-400 border border-indigo-500/20 hover:bg-indigo-500/10 custom-transition cursor-pointer bg-transparent">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H17" /></svg>
+          Reset ke 10 Karyawan Default
+        </button>
+        
+        <div class="flex items-center gap-4">
+          <button onclick="changePage(1)" class="flex items-center gap-3 px-8 py-5 rounded-3xl font-black text-xs uppercase tracking-widest text-slate-500 border-2 border-white/5 hover:border-white/20 hover:text-white custom-transition bg-transparent cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+            Beranda
+          </button>
+          
+          <button id="step-2-next-btn" onclick="changePage(3)" class="flex items-center gap-3 px-10 py-5 bg-indigo-600 text-white rounded-3xl font-black text-sm tracking-tight hover:bg-indigo-500 active:scale-95 custom-transition shadow-xl shadow-indigo-600/20 cursor-pointer">
+            Lanjut ke Konversi Likert
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGKAH 3: Matriks Keputusan (X) -->
+    <section id="step-3" class="custom-transition space-y-10 hidden">
+      <div class="space-y-3">
+        <h2 class="text-4xl font-black text-white tracking-tight">Matriks Keputusan (X)</h2>
+        <p class="text-slate-500 text-lg font-semibold">Data mentah telah dikonversi secara otomatis ke Skala Likert (1-5) berdasarkan parameter kriteria.</p>
+      </div>
+
+      <div class="overflow-hidden rounded-[2.5rem] border border-white/5 bg-slate-900/40 shadow-inner">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 border-b border-white/10">
+                <th class="p-5 text-[11px] font-black text-indigo-400 uppercase tracking-[0.2em] pl-10">Kode</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em]">Alternatif</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C1</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C2</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C3</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C4</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C5</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C6</th>
+              </tr>
+            </thead>
+            <tbody id="step-3-tbody">
+              <!-- Render matrix rows including A0 -->
+            </tbody>
+            <tfoot>
+              <tr class="bg-slate-900/60 font-black" id="step-3-tfoot-row">
+                <!-- Sum totals dynamically -->
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center gap-6 pt-8 border-t border-white/5">
+        <button onclick="changePage(2)" class="flex items-center gap-3 px-8 py-5 rounded-3xl font-black text-xs uppercase tracking-widest text-slate-500 border-2 border-white/5 hover:border-white/20 hover:text-white custom-transition bg-transparent cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+          Kembali ke Upload
+        </button>
+        <button onclick="changePage(4)" class="flex items-center gap-4 bg-indigo-600 text-white px-10 py-5 rounded-3xl font-black text-sm uppercase tracking-tight hover:bg-indigo-500 active:scale-95 custom-transition shadow-2xl shadow-indigo-600/30 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 11h.01M12 7h.01M15 11h.01M15 7h.01M11 20H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v12a2 2 0 01-2 2h-6" /></svg>
+          Jalankan Hitung ARAS
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- LANGKAH 4: Proses Perhitungan (Bobot, R-Matrix, V-Matrix) -->
+    <section id="step-4" class="custom-transition space-y-16 hidden">
+      <!-- Bobot Card (TOP) -->
+      <div class="space-y-8">
+        <div class="flex items-center gap-4">
+          <div class="p-3 bg-indigo-500/10 text-indigo-400 rounded-2xl border border-indigo-500/20 shadow-lg">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-3xl font-black text-white tracking-tight">Informasi Bobot Kriteria & Atribut (W)</h3>
+            <p class="text-sm text-slate-500 font-semibold font-serif italic">Menguraikan kriteria, jenis atribut (Benefit/Cost), dan pembobotan persentase yang diterapkan pada perhitungan ARAS.</p>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-[2.5rem] border border-white/5 bg-slate-900/40 shadow-inner">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-900 border-b border-white/10">
+                  <th class="p-5 text-[11px] font-black text-indigo-400 uppercase tracking-[0.2em] pl-10 w-24">Kode</th>
+                  <th class="p-5 text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">Nama Kriteria</th>
+                  <th class="p-5 text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] text-center">Atribut</th>
+                  <th class="p-5 text-[11px] font-black text-indigo-400 uppercase tracking-[0.2em] text-right pr-10">Bobot Persentase (W)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-white/5 hover:bg-white/[0.02] transition-colors">
+                  <td class="p-5 pl-10 font-black text-indigo-400 font-mono text-sm">C1</td>
+                  <td class="p-5 text-sm font-black text-slate-200">PerfScoreID</td>
+                  <td class="p-5 text-center">
+                    <span class="inline-flex items-center px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">benefit</span>
+                  </td>
+                  <td class="p-5 text-right pr-10 font-mono font-black text-lg text-indigo-400">25%</td>
+                </tr>
+                <tr class="border-b border-white/5 hover:bg-white/[0.02] transition-colors">
+                  <td class="p-5 pl-10 font-black text-indigo-400 font-mono text-sm">C2</td>
+                  <td class="p-5 text-sm font-black text-slate-200">TestScoreID</td>
+                  <td class="p-5 text-center">
+                    <span class="inline-flex items-center px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">benefit</span>
+                  </td>
+                  <td class="p-5 text-right pr-10 font-mono font-black text-lg text-indigo-400">20%</td>
+                </tr>
+                <tr class="border-b border-white/5 hover:bg-white/[0.02] transition-colors">
+                  <td class="p-5 pl-10 font-black text-indigo-400 font-mono text-sm">C3</td>
+                  <td class="p-5 text-sm font-black text-slate-200">SpecialProjectsCount</td>
+                  <td class="p-5 text-center">
+                    <span class="inline-flex items-center px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">benefit</span>
+                  </td>
+                  <td class="p-5 text-right pr-10 font-mono font-black text-lg text-indigo-400">20%</td>
+                </tr>
+                <tr class="border-b border-white/5 hover:bg-white/[0.02] transition-colors">
+                  <td class="p-5 pl-10 font-black text-indigo-400 font-mono text-sm">C4</td>
+                  <td class="p-5 text-sm font-black text-slate-200">Absences</td>
+                  <td class="p-5 text-center">
+                    <span class="inline-flex items-center px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-rose-500/10 text-rose-400 border border-rose-500/20">cost</span>
+                  </td>
+                  <td class="p-5 text-right pr-10 font-mono font-black text-lg text-indigo-400">15%</td>
+                </tr>
+                <tr class="border-b border-white/5 hover:bg-white/[0.02] transition-colors">
+                  <td class="p-5 pl-10 font-black text-indigo-400 font-mono text-sm">C5</td>
+                  <td class="p-5 text-sm font-black text-slate-200">EngagementSurvey</td>
+                  <td class="p-5 text-center">
+                    <span class="inline-flex items-center px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">benefit</span>
+                  </td>
+                  <td class="p-5 text-right pr-10 font-mono font-black text-lg text-indigo-400">10%</td>
+                </tr>
+                <tr class="border-b border-white/5 hover:bg-white/[0.02] transition-colors">
+                  <td class="p-5 pl-10 font-black text-indigo-400 font-mono text-sm">C6</td>
+                  <td class="p-5 text-sm font-black text-slate-200">EmpSatisfaction</td>
+                  <td class="p-5 text-center">
+                    <span class="inline-flex items-center px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">benefit</span>
+                  </td>
+                  <td class="p-5 text-right pr-10 font-mono font-black text-lg text-indigo-400">10%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matriks R -->
+      <div class="space-y-8">
+        <div class="flex items-center gap-4">
+          <div class="p-3 bg-blue-500/10 text-blue-400 rounded-2xl border border-blue-500/20 shadow-lg">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-3xl font-black text-white tracking-tight">1. Matriks Ternormalisasi (R)</h3>
+            <p class="text-sm text-slate-500 font-semibold font-serif italic">r_ij = x_ij / &Sigma; x_ij — Normalisasi setiap baris (termasuk A0) dengan pembagi berupa Total Kolom murni tanpa A0.</p>
+          </div>
+        </div>
+        <div class="overflow-hidden rounded-[2.5rem] border border-white/5 bg-slate-900/40 shadow-inner overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 border-b border-white/10">
+                <th class="p-5 text-[11px] font-black text-indigo-400 uppercase tracking-[0.2em] pl-10">Kode</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C1</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C2</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C3</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C4</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C5</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C6</th>
+              </tr>
+            </thead>
+            <tbody id="step-4-r-tbody">
+              <!-- Render normalized cells -->
+            </tbody>
+            <tfoot>
+              <tr class="bg-slate-900/60 font-black" id="step-4-r-tfoot-row">
+                <!-- Sum Normalized values -->
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Matriks V -->
+      <div class="space-y-8">
+        <div class="flex items-center gap-4">
+          <div class="p-3 bg-indigo-500/10 text-indigo-400 rounded-2xl border border-indigo-500/20 shadow-lg">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-3xl font-black text-white tracking-tight">2. Matriks Terbobot (V)</h3>
+            <p class="text-sm text-slate-500 font-semibold font-serif italic">v_ij = r_ij &times; w_j — Mengalikan matriks ternormalisasi (R) dengan bobot kriteria strategis.</p>
+          </div>
+        </div>
+        <div class="overflow-hidden rounded-[2.5rem] border border-white/5 bg-slate-900/40 shadow-inner overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 border-b border-white/10">
+                <th class="p-5 text-[11px] font-black text-indigo-400 uppercase tracking-[0.2em] pl-10">Kode</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C1</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C2</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C3</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C4</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C5</th>
+                <th class="p-5 text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] text-center">C6</th>
+                <th class="p-5 text-[11px] font-black text-emerald-400 uppercase tracking-[0.2em] text-center pr-10">Nilai Optimasi (Si)</th>
+              </tr>
+            </thead>
+            <tbody id="step-4-v-tbody">
+              <!-- Render weighted cells -->
+            </tbody>
+            <tfoot>
+              <tr class="bg-slate-900/60 font-black" id="step-4-v-tfoot-row">
+                <!-- Sum Weighted values -->
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Navigation buttons -->
+      <div class="flex justify-between items-center gap-6 pt-8 border-t border-white/5">
+        <button onclick="changePage(3)" class="flex items-center gap-3 px-8 py-5 rounded-3xl font-black text-xs uppercase tracking-widest text-slate-500 border-2 border-white/5 hover:border-white/20 hover:text-white custom-transition bg-transparent cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+          Kembali ke Matriks X
+        </button>
+        <button onclick="changePage(5)" class="flex items-center gap-4 bg-indigo-600 text-white px-10 py-5 rounded-3xl font-black text-sm uppercase tracking-tight hover:bg-indigo-500 active:scale-95 custom-transition shadow-2xl shadow-indigo-600/30 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+          Hasil Akhir & Ranking
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- LANGKAH 5: Hasil Akhir & Ranking -->
+    <section id="step-5" class="custom-transition space-y-12 max-w-6xl mx-auto hidden">
+      <div class="text-center space-y-8">
+        <div class="relative inline-block">
+          <div class="absolute inset-0 bg-indigo-600 blur-[80px] opacity-30 scale-150 animate-pulse"></div>
+          <div class="relative w-32 h-32 bg-gradient-to-br from-indigo-500 via-indigo-600 to-purple-600 text-white rounded-[3.5rem] shadow-2xl flex items-center justify-center mx-auto ring-12 ring-white/5">
+            <svg class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5a2 2 0 10-2 2h2zm-2-4h4" />
+            </svg>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <h2 class="text-5xl md:text-6xl font-black text-white tracking-tighter">Hasil Akhir & Ranking</h2>
+          <p class="text-slate-500 max-w-2xl mx-auto text-lg font-semibold leading-relaxed">
+            Urutan karyawan terbaik berdasarkan tingkat utilitas (Ki) tertinggi. Kandidat pada posisi teratas sangat direkomendasikan untuk promosi kenaikan jabatan.
+          </p>
+        </div>
+      </div>
+
+      <div class="overflow-hidden rounded-[4rem] border border-white/10 bg-slate-900/40 shadow-2xl">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-900 border-b border-white/10">
+              <th class="p-8 text-[12px] font-black text-slate-500 uppercase tracking-[0.4em] pl-16 text-center w-32">Rank</th>
+              <th class="p-8 text-[12px] font-black text-slate-500 uppercase tracking-[0.4em]">Profil Kandidat</th>
+              <th class="p-8 text-[12px] font-black text-slate-500 uppercase tracking-[0.4em] text-center">Optimality (Si)</th>
+              <th class="p-8 text-[12px] font-black text-indigo-400 uppercase tracking-[0.4em] text-right pr-16 shadow-inner">Utilitas (Ki)</th>
+            </tr>
+          </thead>
+          <tbody id="step-5-rank-tbody">
+            <!-- Render ranking rows -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Recommendation Banner -->
+      <div id="recommendation-banner" class="p-12 bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-900 rounded-[4rem] text-white flex flex-col md:flex-row items-center gap-12 shadow-[0_50px_100px_-20px_rgba(79,70,229,0.3)] relative overflow-hidden group">
+        <!-- Inside contents generated dynamically -->
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 border-t border-white/5 py-16 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-12">
+      <div class="flex items-center gap-6 opacity-30 grayscale hover:grayscale-0 transition-all duration-500">
+        <!-- Layout Dashboard SVG -->
+        <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span class="text-[11px] font-black uppercase tracking-[0.4em]">ARAS Decision Suite • 2026</span>
+      </div>
+      <div class="text-center max-w-xl">
+        <p class="text-slate-700 text-xs font-semibold leading-relaxed">
+          Sistem ini mengimplementasikan teori Additive Ratio Assessment (ARAS) untuk merasionalkan keputusan kenaikan jabatan secara dinamis dan adaptif terhadap dataset yang diunggah.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Vanilla JS calculations and DOM management element -->
+  <script type="module" src="/script.js"></script>
+</body>
+</html>

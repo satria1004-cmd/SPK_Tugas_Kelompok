@@ -1,0 +1,6 @@
+{
+  "name": "SPK Promosi Jabatan (ARAS)",
+  "description": "Sistem Pendukung Keputusan penentuan kenaikan jabatan menggunakan metode Additive Ratio Assessment (ARAS).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
